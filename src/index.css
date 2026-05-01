@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* No need to redefine colors unless overriding tailwind defaults.
+     We will let Tailwind v4 use its default purple colors, they look great! */
+}
+
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    /* Slate 50 */
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    /* Slate 900 */
+    --text-secondary: #475569;
+    /* Slate 600 */
+    --border-color: #e2e8f0;
+    /* Slate 200 */
+  }
+
+  .dark {
+    /* Premium dark mode: Zinc/Gray based instead of Slate */
+    --bg-primary: #09090b;
+    /* Zinc 950 */
+    --bg-secondary: #18181b;
+    /* Zinc 900 */
+    --text-primary: #fafafa;
+    /* Zinc 50 */
+    --text-secondary: #a1a1aa;
+    /* Zinc 400 */
+    --border-color: #27272a;
+    /* Zinc 800 */
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+
+  /* Add global shadow and transition utilities for depth */
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-purple-900/20;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 dark:bg-[#18181b]/70 backdrop-blur-md border border-[var(--border-color)];
+  }
+}
